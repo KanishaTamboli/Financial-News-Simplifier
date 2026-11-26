@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinNews AI — Financial News, Made Understandable</title>
+<meta name="description" content="FinNews AI turns complex financial news into simple, clear insights using AI." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark">✦</span>
+      <span class="brand-text">FINNEWS <em>AI</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#dashboard">Latest News</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 800 500" class="hero-svg">
+        <polyline points="0,380 90,340 170,360 250,270 330,300 410,190 490,230 570,120 650,160 740,60 800,90"
+          fill="none" stroke="url(#lineGrad)" stroke-width="2" />
+        <g class="node-net">
+          <circle cx="120" cy="120" r="2.4"></circle>
+          <circle cx="260" cy="90" r="2"></circle>
+          <circle cx="400" cy="160" r="2.6"></circle>
+          <circle cx="540" cy="80" r="2"></circle>
+          <circle cx="660" cy="150" r="2.2"></circle>
+          <circle cx="200" cy="220" r="1.8"></circle>
+          <line x1="120" y1="120" x2="260" y2="90"></line>
+          <line x1="260" y1="90" x2="400" y2="160"></line>
+          <line x1="400" y1="160" x2="540" y2="80"></line>
+          <line x1="540" y1="80" x2="660" y2="150"></line>
+          <line x1="400" y1="160" x2="200" y2="220"></line>
+        </g>
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#A855F7"></stop>
+            <stop offset="100%" stop-color="#E879F9"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">AI Financial Newsroom</p>
+      <h1 class="hero-title">Financial news.<br><span>Made understandable.</span></h1>
+      <p class="hero-sub">Turn complex financial news into simple, clear insights with AI.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="fetchBtn">
+          <span class="btn-label">Fetch &amp; Simplify</span>
+          <span class="btn-spark">✦</span>
+        </button>
+        <a href="#about" class="btn btn-ghost">How It Works</a>
+      </div>
+      <p class="hero-mode" id="modeIndicator" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- SEARCH + CATEGORIES -->
+  <section class="explore" id="categories">
+    <div class="explore-inner">
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search financial news…" aria-label="Search financial news">
+        <button class="btn btn-primary btn-small" id="searchBtn">Search</button>
+      </div>
+      <div class="chips" id="categoryChips">
+        <button class="chip is-active" data-category="">All</button>
+        <button class="chip" data-category="Markets">Markets</button>
+        <button class="chip" data-category="Stocks">Stocks</button>
+        <button class="chip" data-category="Economy">Economy</button>
+        <button class="chip" data-category="Business">Business</button>
+        <button class="chip" data-category="Banking">Banking</button>
+        <button class="chip" data-category="Technology">Technology</button>
+        <button class="chip" data-category="Global Finance">Global Finance</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard" id="dashboard">
+    <div class="dashboard-head">
+      <h2>Latest &amp; Simplified</h2>
+      <p id="resultsMeta" class="results-meta">Click "Fetch &amp; Simplify" to load today's financial news.</p>
+    </div>
+
+    <div id="loadingState" class="loading-state" hidden>
+      <div class="skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+      <p class="loading-text" id="loadingText">Fetching latest financial news…</p>
+    </div>
+
+    <div id="errorState" class="error-state" hidden>
+      <p id="errorText">Unable to fetch financial news right now. Please try again.</p>
+      <button class="btn btn-ghost btn-small" id="retryBtn">Try again</button>
+    </div>
+
+    <div class="card-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- EXPLAIN THIS -->
+  <section class="explain" id="explain">
+    <div class="explain-inner">
+      <div class="explain-copy">
+        <p class="eyebrow">Financial literacy</p>
+        <h2>Explain This</h2>
+        <p class="explain-sub">Don't recognize a term from the news? Get a simple, AI-generated explanation.</p>
+        <div class="explain-form">
+          <input type="text" id="termInput" placeholder="e.g. P/E Ratio, Recession, Dividend…" aria-label="Financial term to explain">
+          <button class="btn btn-primary btn-small" id="explainBtn">Explain</button>
+        </div>
+        <div class="term-tags">
+          <button class="tag" data-term="Inflation">Inflation</button>
+          <button class="tag" data-term="Interest Rate">Interest Rate</button>
+          <button class="tag" data-term="GDP">GDP</button>
+          <button class="tag" data-term="Recession">Recession</button>
+          <button class="tag" data-term="Bull Market">Bull Market</button>
+          <button class="tag" data-term="Bear Market">Bear Market</button>
+          <button class="tag" data-term="Market Capitalization">Market Cap</button>
+          <button class="tag" data-term="P/E Ratio">P/E Ratio</button>
+          <button class="tag" data-term="Dividend">Dividend</button>
+          <button class="tag" data-term="Bonds">Bonds</button>
+        </div>
+      </div>
+      <div class="explain-result" id="explainResult">
+        <p class="explain-placeholder">Your simple explanation will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <p class="eyebrow">About FinNews AI</p>
+      <h2>What is FinNews AI?</h2>
+      <p class="about-lead">FinNews AI uses artificial intelligence to simplify complex financial news and make financial information easier to understand — for students, beginners, retail investors, and busy professionals.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Fetch</h3>
+          <p>Retrieve the latest financial news from trusted sources.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Analyze</h3>
+          <p>AI reads the article and identifies the main event and facts.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Simplify</h3>
+          <p>Complex financial language is converted into plain language.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h3>Understand</h3>
+          <p>You quickly grasp what happened and why it matters.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> FinNews AI provides simplified information for educational and informational purposes only. It does not provide personalized financial advice or investment recommendations.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="brand-text small">FINNEWS <em>AI</em></span>
+    <span class="footer-note">Financial News Simplified · Educational use only</span>
+  </div>
+</footer>
+
+<!-- Article summary modal -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeadline">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <p class="modal-source" id="modalSource"></p>
+    <h3 id="modalHeadline"></h3>
+    <div class="modal-ai-label">✦ AI SIMPLIFIED</div>
+    <p id="modalSummary" class="modal-summary"></p>
+    <a href="#" id="modalReadOriginal" target="_blank" rel="noopener" class="btn btn-ghost btn-small">Read Original →</a>
+  </div>
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>

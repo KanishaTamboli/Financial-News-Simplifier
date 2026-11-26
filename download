@@ -1,0 +1,7 @@
+# FinNews AI — environment configuration
+# Fill in real keys to run in LIVE mode. Leave blank to run in MOCK mode
+# (the app works fully end-to-end with curated sample data and canned
+# AI explanations when keys are missing).
+
+NEWS_API_KEY=your_newsapi_key
+GROQ_API_KEY=your_groq_api_key

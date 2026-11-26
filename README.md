@@ -1,231 +1,129 @@
-# Financial-News-Simplifier
-inNews AI is an AI-powered web application designed to make complex financial news simple, clear, and easy to understand. The platform helps students, beginners, retail investors, and professionals quickly understand financial events without requiring advanced financial knowledge.  
+# FinNews AI — Financial News Simplifier
 
-Readme
-📰 FinNews AI — Financial News Simplifier
+An AI-powered financial news platform that fetches the latest financial news
+and turns it into short, beginner-friendly summaries — built as a single,
+integrated full-stack application (FastAPI serves both the API and the
+frontend).
 
-FinNews AI is a full-stack AI-powered web application that simplifies complex financial news.
+> **Educational purposes only.** FinNews AI does not provide personalized
+> financial advice, investment recommendations, or predictions.
 
-It uses NewsAPI to retrieve the latest financial news from multiple sources.
+---
 
-The application uses Groq's Llama 3.3 70B model to analyze and simplify financial articles.
+## ✨ Features
 
-The goal is to make financial information easier to understand for beginners, students, and general readers.
+- **Fetch & Simplify** — pulls the latest financial/business news (NewsAPI)
+  and simplifies each article with Groq's Llama 3.3 70B model.
+- **Explain This** — plain-language explanations of financial terms
+  (inflation, P/E ratio, bonds, recession, etc.).
+- **Search & categories** — Markets, Stocks, Economy, Business, Banking,
+  Technology, Global Finance.
+- **Responsive, dynamic UI** — glassmorphism "Midnight Plum × Electric
+  Violet" design; works on desktop, laptop, tablet, and mobile.
+- **Graceful loading & error states** — skeleton cards, animated loading
+  text, and friendly error messages (no raw stack traces reach the user).
+- **Mock mode** — the entire app runs end-to-end with realistic sample data
+  even without API keys, so you can try it immediately.
 
-✨ Features
-📰 Fetch latest financial news
-🤖 AI-powered news simplification
-🧠 Powered by Groq Llama 3.3 70B
-🔎 Search financial news
-📂 Browse news by categories
-💡 Explain complex financial terms
-📱 Responsive interface
-⚡ Fast API-powered backend
-🔐 Secure API key management
-❌ Proper error handling
-⏳ Loading states and animations
-🌐 Full-stack single application
-🎯 Objective
+---
 
-Financial news often contains complex terminology and market jargon.
+## 🗂 Project structure
 
-FinNews AI converts this complicated information into concise and beginner-friendly explanations.
-
-Users can understand important financial events without reading lengthy or highly technical articles.
-
-🛠️ Tech Stack
-Frontend
-HTML5
-CSS3
-JavaScript
-Backend
-Python
-FastAPI
-REST APIs
-AI
-Groq API
-Llama 3.3 70B
-News Data
-NewsAPI
-Tools
-Git
-GitHub
-VS Code
-🏗️ Architecture
-User
-  ↓
-FinNews AI Interface
-  ↓
-FastAPI Backend
-  ↓
-NewsAPI
-  ↓
-Financial News
-  ↓
-Groq Llama 3.3 70B
-  ↓
-Simplified Summary
-  ↓
-Frontend
-  ↓
-User
-📁 Project Structure
+```text
 finnews-ai/
-│
 ├── app/
-│   ├── main.py
+│   ├── main.py                 # FastAPI app: routes + serves the frontend
 │   ├── services/
-│   │   ├── news_api.py
-│   │   └── ai_service.py
+│   │   ├── news_api.py         # NewsAPI integration (+ mock fallback)
+│   │   └── ai_service.py       # Groq / Llama 3.3 70B integration (+ mock fallback)
 │   ├── models/
-│   │   └── schemas.py
+│   │   └── schemas.py          # Pydantic request/response models
 │   ├── templates/
 │   │   └── index.html
 │   └── static/
-│       ├── css/
-│       │   └── style.css
-│       └── js/
-│           └── script.js
-│
-├── .env
+│       ├── css/style.css
+│       └── js/script.js
+├── .env                        # API keys (placeholders — fill in your own)
 ├── .gitignore
 ├── requirements.txt
 └── README.md
-🔄 How It Works
-The user opens FinNews AI.
-The user clicks Fetch & Simplify.
-FastAPI receives the request.
-The backend requests financial news from NewsAPI.
-News articles are retrieved.
-Article information is processed by the backend.
-Relevant content is sent to Groq.
-Llama 3.3 70B analyzes the content.
-The AI generates a simplified explanation.
-FastAPI sends the result back to the frontend.
-The simplified news is displayed to the user.
-🤖 AI Capabilities
+```
 
-The AI can:
+---
 
-Identify the main event.
-Simplify financial terminology.
-Summarize important information.
-Explain difficult concepts.
-Present information in beginner-friendly language.
-Preserve important facts from the article.
+## 🚀 Getting started
 
-The AI is designed to avoid unsupported information and fabricated facts.
+```bash
+cd finnews-ai
+pip install -r requirements.txt
+```
 
-🔌 API Endpoints
-GET /
+### 1. Configure API keys (optional)
 
-Checks the application status.
+Open `.env` and add your keys:
 
-GET /health
-
-Checks backend health.
-
-GET /news
-
-Fetches the latest financial news.
-
-POST /simplify
-
-Generates an AI-powered simplified summary.
-
-POST /explain
-
-Provides a simple explanation of a financial term.
-
-🔐 Environment Variables
-
-Create a .env file:
-
+```env
 NEWS_API_KEY=your_newsapi_key
 GROQ_API_KEY=your_groq_api_key
+```
 
-API keys should never be exposed in frontend JavaScript.
+- Get a NewsAPI key at https://newsapi.org
+- Get a Groq API key at https://console.groq.com
 
-The .env file should also be added to .gitignore.
+Leave them blank (or delete the file) to run in **mock mode** — you'll still
+get a fully working app with sample articles and canned explanations.
 
-🚀 Installation
+### 2. Run the app
 
-Clone the repository:
-
-git clone <repository-url>
-
-Move into the project directory:
-
-cd finnews-ai
-
-Install dependencies:
-
-pip install -r requirements.txt
-
-Create your .env file and add the required API keys.
-
-▶️ Run the Application
-
-Start the FastAPI server:
-
+```bash
 uvicorn app.main:app --reload
+```
 
-Open the application in your browser through the local server address.
+Open **http://127.0.0.1:8000** in your browser. The frontend and API are
+served from the same FastAPI process.
 
-🎨 Design
+---
 
-FinNews AI uses a Midnight Plum × Electric Violet visual theme.
+## 🔌 API reference
 
-The interface combines:
+| Method | Endpoint      | Description                                      |
+|--------|---------------|---------------------------------------------------|
+| GET    | `/`           | Serves the web frontend                           |
+| GET    | `/api/status` | App status + whether running in live/mock mode    |
+| GET    | `/health`     | `{ "status": "healthy" }`                          |
+| GET    | `/news`       | Latest financial news (`?q=` and `?category=`)     |
+| POST   | `/simplify`   | `{ headline, content, source }` → AI summary       |
+| POST   | `/explain`    | `{ term }` → plain-language explanation            |
 
-Dark editorial design
-Glassmorphism
-Electric violet accents
-Neon pink highlights
-Soft lavender elements
-Smooth animations
-Responsive layouts
+All endpoints return friendly, generic error messages (HTTP 502/500) if an
+upstream API fails — technical details are logged server-side only.
 
-The design is inspired by modern AI and financial intelligence platforms.
+---
 
-⚠️ Disclaimer
+## 🔐 Security notes
 
-FinNews AI provides simplified financial information for educational and informational purposes only.
+- API keys live only in `.env`, read server-side via environment variables.
+- `.env` is included in `.gitignore` — never commit real credentials.
+- The frontend never talks to NewsAPI or Groq directly; all calls are proxied
+  through the FastAPI backend.
+- CORS is enabled for local development flexibility.
 
-It does not provide personalized financial advice, investment recommendations, or guaranteed market predictions.
+---
 
-Users should verify important information using the original news source.
+## 🎨 Design system
 
-🔮 Future Improvements
-User authentication
-Personalized news feeds
-Saved articles
-News sentiment analysis
-Market trend visualization
-More AI explanation modes
-Multiple language support
-Database integration
-User reading history
-Advanced financial topic filtering
-👩‍💻 Skills Demonstrated
-Python
-FastAPI
-REST API Development
-JavaScript
-HTML5
-CSS3
-Generative AI
-LLM Integration
-API Integration
-Environment Variables
-Git & GitHub
-Responsive Web Development
-📌 Project Status
+**Midnight Plum × Electric Violet** — a dark editorial theme built for an
+"AI newsroom" feel rather than a typical blue/green fintech dashboard.
 
-Status: Active Development
+| Token              | Hex       |
+|---------------------|-----------|
+| Background          | `#09070D` |
+| Secondary background| `#110D18` |
+| Glass cards         | `#17121F` |
+| Primary accent      | `#A855F7` |
+| Secondary accent    | `#E879F9` |
+| Highlight           | `#C4B5FD` |
+| Text                | `#F8F7FB` |
+| Secondary text      | `#9B94A8` |
 
-FinNews AI demonstrates how Generative AI and real-time financial data can be combined to make complex financial information more accessible.
-
-📄 License
-
-This project is created for educational and development purposes
+Typefaces: **Fraunces** (display/headlines) + **Inter** (body/UI).
